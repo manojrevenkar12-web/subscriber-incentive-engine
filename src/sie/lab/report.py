@@ -77,11 +77,16 @@ def gate_table(g: dict, n: int) -> str:
     return "\n".join(out)
 
 
+def _val(v: float) -> str:
+    return f"{v:,.0f}".replace("-", "−") if abs(v) >= 100 else f"{v:.3g}".replace("-", "−")
+
+
 def claims_table(claims: list[dict]) -> str:
     out = ["| | Claim (written before the held-out run) | Bar | Held-out value |", "|---|---|--:|--:|"]
     for c in claims:
-        bar = " and ".join([f"≥ {c['min']:g}"] * ("min" in c) + [f"≤ {c['max']:g}"] * ("max" in c))
-        out.append(f"| {'✅' if c['held'] else '❌ missed'} | {c['text']} | {bar} | {c['value']:.3g} |")
+        parts = ([f"≥ {c['min']:g}"] if "min" in c else []) + ([f"≤ {c['max']:g}"] if "max" in c else [])
+        bar = " and ".join(parts)
+        out.append(f"| {'✅' if c['held'] else '❌ missed'} | {c['text']} | {bar} | {_val(c['value'])} |")
     return "\n".join(out)
 
 
