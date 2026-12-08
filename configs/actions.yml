@@ -1,0 +1,13 @@
+# What the engine may do. Settings, not code: a new incentive is a new entry here.
+active:
+  none: {}
+  disc15x3: {discount: 0.15, weeks: 3}
+  disc30x2: {discount: 0.30, weeks: 2}
+  pause: {pause: true}
+lapsed:
+  none: {}
+  winback_optin: {discount: 0.40, weeks: 1, reactivation: explicit, react_factor: 0.85}   # an explicit opt-in click loses some
+  winback_silent: {discount: 0.40, weeks: 1, reactivation: silent, react_factor: 1.0}    # reactivates on use, plus the unaware
+logging:                      # the randomised historical policy the models learn from (propensities are logged)
+  active: {none: 0.40, disc15x3: 0.20, disc30x2: 0.20, pause: 0.20}
+  lapsed: {none: 0.40, winback_optin: 0.35, winback_silent: 0.25}

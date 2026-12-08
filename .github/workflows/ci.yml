@@ -1,0 +1,85 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -c constraints.txt -e ".[dev]"
+      - run: ruff check src tests && ruff format --check src tests
+      - run: pytest -q
+      - name: README and console data are generated, not hand-edited
+        run: cd src && python -m sie.cli readme && git diff --exit-code ../README.md ../web/public/data/
+      - name: Held-out refuses a second run once it has run
+        run: cd src && if [ -f ../results/heldout.lock ]; then ! python -m sie.cli heldout; fi
+
+  reproduce-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -c constraints.txt -e .
+      - name: Dev study reproduces its summary hash
+        run: |
+          want=$(python -c "import json; print(json.load(open('results/dev.json'))['hash'])")
+          cd src && got=$(python -m sie.cli dev 2>/dev/null | awk '{print $3}')
+          echo "want $want got $got"; test "$want" = "$got"
+
+  go-scorer:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: serving/scorer } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - name: Parity with Python, consent, fallbacks, p99 latency
+        run: go test -v ./...
+      - name: Image builds and serves a decision
+        working-directory: .
+        run: |
+          docker build -f serving/Dockerfile -t sie-scorer .
+          docker run -d -p 8080:8080 sie-scorer
+          for i in $(seq 1 20); do curl -sf localhost:8080/healthz && break; sleep 1; done
+          python3 -c "
+          import json
+          r = json.load(open('serving/model/fixture.json'))['rows'][0]
+          f = json.load(open('serving/model/meta.json'))
+          import gzip; names = json.load(gzip.open('serving/model/bundle.json.gz'))['features']
+          print(json.dumps({'customer_id': r['customer_id'], 'decision_week': '2026-W50', 'lapsed': r['lapsed'], 'features': dict(zip(names, r['features']))}))" > req.json
+          curl -sf -X POST localhost:8080/v1/decide -H 'content-type: application/json' -d @req.json | tee out.json
+          grep -q '"model_version":"sie-' out.json
+          curl -sf localhost:8080/metrics | grep -q sie_decisions_total
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive infra
+      - run: terraform -chdir=infra/aws init -backend=false && terraform -chdir=infra/aws validate
+      - run: terraform -chdir=infra/databricks init -backend=false && terraform -chdir=infra/databricks validate
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

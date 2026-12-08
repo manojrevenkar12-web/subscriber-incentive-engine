@@ -1,0 +1,13 @@
+@import "./tokens.css";
+
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+body { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 640; letter-spacing: -0.01em; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--a-disc15); outline-offset: 2px; border-radius: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

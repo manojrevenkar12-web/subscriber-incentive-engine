@@ -1,0 +1,71 @@
+.hero { display: grid; gap: var(--s4); margin-bottom: var(--s7); }
+.hero .kicker { color: var(--muted); font-size: var(--step--1); }
+.hero h1 { font-size: var(--step-4); max-width: 22ch; }
+.hero .gain { color: var(--gain); }
+.hero .loss { color: var(--loss); }
+.hero .lede { font-size: var(--step-1); max-width: 62ch; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s5); margin-top: var(--s3); max-width: 860px; }
+.fact b { display: block; font-size: var(--step-2); font-weight: 640; }
+.fact span { color: var(--muted); font-size: var(--step--1); }
+
+.section { margin-top: var(--s7); display: grid; gap: var(--s4); }
+.section > h2 { font-size: var(--step-3); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s4); flex-wrap: wrap; }
+.panel { background: var(--card); border-radius: var(--radius-panel); padding: var(--s5); box-shadow: 0 1px 0 var(--rule); }
+
+/* design bars */
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(180px, 290px) 1fr 90px; gap: var(--s4); align-items: center; }
+.bar-row .name { font-size: var(--step--1); }
+.bar-row .name.lead { font-weight: 640; }
+.bar-track { position: relative; height: 22px; }
+.bar-zero { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--ink); }
+.bar { position: absolute; top: 3px; height: 16px; border-radius: 4px; }
+.bar.gain { background: var(--gain); }
+.bar.loss { background: var(--loss); }
+.whisker { position: absolute; top: 10px; height: 2px; background: var(--ink); opacity: 0.55; }
+.bar-row .val { text-align: right; font-size: var(--step--1); }
+.legend-note { font-size: var(--step--1); color: var(--muted); }
+
+/* mix */
+.mix-row { display: grid; grid-template-columns: minmax(180px, 290px) 1fr; gap: var(--s4); align-items: center; }
+.mix-track { display: flex; height: 22px; gap: 2px; background: transparent; }
+.mix-seg { height: 100%; border-radius: 3px; }
+.mix-none { flex: 1; border: 1.5px dashed var(--rule); border-radius: 3px; }
+.keys { display: flex; flex-wrap: wrap; gap: var(--s4); font-size: var(--step--1); }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* customer */
+.cust { display: grid; grid-template-columns: 220px 1fr; gap: var(--s5); }
+.cust-list { display: grid; gap: 4px; align-content: start; }
+.cust-btn { text-align: left; border: 1px solid transparent; background: none; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.cust-btn[aria-pressed="true"] { background: var(--paper); border-color: var(--rule); }
+.cust-btn small { display: block; color: var(--muted); }
+.risks { display: flex; gap: var(--s5); flex-wrap: wrap; margin-bottom: var(--s4); }
+.risk b { font-size: var(--step-1); display: block; }
+.risk.over b { color: var(--loss); }
+.opt { display: grid; grid-template-columns: 170px 1fr 120px; gap: var(--s3); align-items: center; padding: 6px 0; border-top: 1px solid var(--rule); }
+.opt.chosen .opt-name { font-weight: 640; }
+.opt-track { height: 14px; position: relative; }
+.opt-bar { position: absolute; left: 0; top: 0; height: 14px; border-radius: 3px; }
+.opt-blocked { font-size: var(--step--1); color: var(--muted); font-style: italic; }
+.verdict { margin-top: var(--s4); font-size: var(--step-1); }
+
+/* gate + claims */
+table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.r, th.r { text-align: right; }
+.tick { color: var(--gain); font-weight: 640; }
+.miss { color: var(--loss); font-weight: 640; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s4); }
+.check b { display: block; font-size: var(--step-2); font-weight: 640; }
+
+@media (max-width: 720px) {
+  .hero h1 { font-size: var(--step-3); }
+  .bar-row, .mix-row { grid-template-columns: 1fr; gap: 4px; }
+  .bar-row .val { text-align: left; }
+  .cust { grid-template-columns: 1fr; }
+  .opt { grid-template-columns: 1fr 1fr; }
+  .opt-track { grid-column: 1 / -1; }
+}

@@ -1,0 +1,157 @@
+{
+ "rows": [
+  {
+   "customer_id": "dev1-e00007",
+   "lapsed": false,
+   "p_churn": 0.4345405567434485,
+   "p_abuse": 0.004992973260540001,
+   "p_payment": 0.09183148296606071,
+   "predicted": {
+    "none": 178.35697265764023,
+    "disc15x3": 203.22833971773116,
+    "disc30x2": 177.23665437530926,
+    "pause": 152.17603142035068,
+    "winback_optin": null,
+    "winback_silent": null
+   },
+   "action": "disc15x3",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e00005",
+   "lapsed": false,
+   "p_churn": 0.12405455663484971,
+   "p_abuse": 0.0055484978223406724,
+   "p_payment": 0.1480970844296843,
+   "predicted": {
+    "none": 313.488181732267,
+    "disc15x3": 274.4524123581322,
+    "disc30x2": 330.04545354768305,
+    "pause": 315.01674136882565,
+    "winback_optin": null,
+    "winback_silent": null
+   },
+   "action": "disc30x2",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e00000",
+   "lapsed": false,
+   "p_churn": 0.6142301927668655,
+   "p_abuse": 0.001079606207595275,
+   "p_payment": 0.03141545833297651,
+   "predicted": {
+    "none": 64.7578387424086,
+    "disc15x3": 62.04787483213097,
+    "disc30x2": 49.075936447773586,
+    "pause": 79.64026877907824,
+    "winback_optin": null,
+    "winback_silent": null
+   },
+   "action": "pause",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e00002",
+   "lapsed": false,
+   "p_churn": 0.14011961355163274,
+   "p_abuse": 0.004680289206931884,
+   "p_payment": 0.13731699706756142,
+   "predicted": {
+    "none": 316.9762710280476,
+    "disc15x3": 329.32914499292804,
+    "disc30x2": 278.2785750063786,
+    "pause": 334.8509281127808,
+    "winback_optin": null,
+    "winback_silent": null
+   },
+   "action": "pause",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e09000",
+   "lapsed": true,
+   "p_churn": 0.7118193545200543,
+   "p_abuse": 0.0033846066518369755,
+   "p_payment": 0.003968511170670906,
+   "predicted": {
+    "none": -0.14491766401821052,
+    "disc15x3": null,
+    "disc30x2": null,
+    "pause": null,
+    "winback_optin": 11.523870392951286,
+    "winback_silent": null
+   },
+   "action": "winback_optin",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e09001",
+   "lapsed": true,
+   "p_churn": 0.7641009694537765,
+   "p_abuse": 0.004901277187487305,
+   "p_payment": 0.0038777494520535775,
+   "predicted": {
+    "none": 1.3079070063510592,
+    "disc15x3": null,
+    "disc30x2": null,
+    "pause": null,
+    "winback_optin": 3.7507559168728997,
+    "winback_silent": null
+   },
+   "action": "winback_optin",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e00015",
+   "lapsed": false,
+   "p_churn": 0.9677423059499077,
+   "p_abuse": 0.8075631678826453,
+   "p_payment": 0.0696059405605814,
+   "predicted": {
+    "none": 2.655383101179001,
+    "disc15x3": null,
+    "disc30x2": null,
+    "pause": 3.1510283636320167,
+    "winback_optin": null,
+    "winback_silent": null
+   },
+   "action": "none",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e00001",
+   "lapsed": false,
+   "p_churn": 0.44511686543998,
+   "p_abuse": 0.002496964832030696,
+   "p_payment": 0.9242639643908759,
+   "predicted": {
+    "none": 121.15098698546525,
+    "disc15x3": null,
+    "disc30x2": null,
+    "pause": 87.35098323775341,
+    "winback_optin": null,
+    "winback_silent": null
+   },
+   "action": "none",
+   "optout": false
+  },
+  {
+   "customer_id": "dev1-e09003",
+   "lapsed": true,
+   "p_churn": 0.6933499345622246,
+   "p_abuse": 0.0026283601863373016,
+   "p_payment": 0.003281953349163983,
+   "predicted": {
+    "none": 0.2621543928910831,
+    "disc15x3": null,
+    "disc30x2": null,
+    "pause": null,
+    "winback_optin": -1.125347848054108,
+    "winback_silent": null
+   },
+   "action": "none",
+   "optout": false
+  }
+ ]
+}

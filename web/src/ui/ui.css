@@ -1,0 +1,14 @@
+.page { max-width: 1060px; margin: 0 auto; padding: var(--s7) var(--s5) var(--s7); }
+.state { min-height: 60vh; display: grid; align-content: center; gap: var(--s3); }
+.state h2 { font-size: var(--step-2); }
+.retry { justify-self: start; border: 1.5px solid var(--ink); background: var(--card); border-radius: var(--radius-chip); padding: var(--s2) var(--s4); cursor: pointer; }
+.skeleton { background: linear-gradient(90deg, var(--rule) 0%, #e7e5ef 50%, var(--rule) 100%); background-size: 200% 100%; border-radius: var(--radius-panel); animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.muted { color: var(--muted); }
+.small { font-size: var(--step--1); }
+
+.seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-chip); }
+.seg-btn { position: relative; border: 0; background: none; padding: 6px 14px; border-radius: var(--radius-chip); cursor: pointer; }
+.seg-pill { position: absolute; inset: 0; background: var(--ink); border-radius: var(--radius-chip); }
+.seg-text { position: relative; }
+.seg-btn[aria-pressed="true"] .seg-text { color: var(--paper); }

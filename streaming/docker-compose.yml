@@ -1,0 +1,25 @@
+# Local Kafka (Redpanda) for the event bus: `docker compose -f streaming/docker-compose.yml up -d`, then
+# `SIE_KAFKA=localhost:19092 python -m sie.features.stream` replays a simulated week through real Kafka.
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    command:
+      - redpanda start
+      - --smp 1
+      - --overprovisioned
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092"]
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "health"]
+      interval: 5s
+      retries: 20
+  topics:
+    image: redpandadata/redpanda:v24.2.7
+    depends_on: { redpanda: { condition: service_healthy } }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - rpk topic create subscription-events incentive-decisions -p 6 -X brokers=redpanda:9092 || true
+  scorer:
+    build: { context: .., dockerfile: serving/Dockerfile }
+    ports: ["8080:8080"]

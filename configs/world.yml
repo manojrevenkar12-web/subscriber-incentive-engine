@@ -1,0 +1,64 @@
+# The simulated meal-kit subscription base. Its generator is the answer key: the exact expected 26-week margin of
+# every customer under every action is computed from these settings, and models never see the latent parts.
+horizon_weeks: 26
+history_weeks: 12
+customers: {active: 9000, lapsed: 3000}          # the decision week each design is judged on
+logging_customers: {active: 24000, lapsed: 6000}  # the randomised history the models learn from
+markets:                      # price per box (EUR) and contribution margin before any incentive
+  DE: {share: 0.34, price: 64.0, margin: 0.29}
+  GB: {share: 0.26, price: 58.0, margin: 0.26}
+  NL: {share: 0.15, price: 62.0, margin: 0.27}
+  AT: {share: 0.13, price: 66.0, margin: 0.30}
+  BE: {share: 0.12, price: 63.0, margin: 0.28}
+
+# Active subscribers. hazard: weekly voluntary cancel probability without any action.
+# response: how a discount moves the hazard (multiplier exp(-response * discount)); negative means contact backfires.
+types:
+  persuadable:  {share: 0.24, hazard: [0.06, 0.12],  response: [7.0, 11.0], order: [0.60, 0.80]}
+  sure_thing:   {share: 0.36, hazard: [0.004, 0.012], response: [0.0, 1.0], order: [0.70, 0.90]}
+  lost_cause:   {share: 0.12, hazard: [0.20, 0.35],  response: [0.0, 0.6],  order: [0.35, 0.55]}
+  sleeping_dog: {share: 0.10, hazard: [0.008, 0.02], response: [0.0, 0.5],  order: [0.65, 0.85]}
+  temporary:    {share: 0.18, hazard: [0.08, 0.14],  response: [0.5, 1.5],  order: [0.30, 0.50]}
+sleeping_dog_contact: 4.0     # hazard multiplier in the two weeks after any offer reaches a sleeping dog
+discount_order_boost: 0.8     # order probability rises by boost * discount while a discount runs
+discount_residual_weeks: 6    # the hazard effect lingers at half strength after the discount ends
+pause:
+  save: {temporary: [0.65, 0.85], other: [0.05, 0.15]}   # chance a would-be cancel becomes a pause, weeks 0-7
+  weeks: 2
+  resume: 0.85
+  casual_takeup: 0.25        # offered a pause, some customers who were never going to cancel take one anyway
+payment:
+  trouble_share: 0.10
+  fail: {trouble: 0.35, normal: 0.02}   # per charge
+  retry_recovery: 0.55                   # share of failed charges recovered by smart retries
+  involuntary_churn: 0.5                 # unrecovered failure ends the subscription with this probability
+abuse:
+  new_account_weeks: 6
+  share_of_new: 0.45          # of accounts younger than new_account_weeks, the share that are multi-account abusers
+  new_share: 0.16             # of active subscribers, the share younger than new_account_weeks
+  hazard: 0.55                # weekly cancel probability when no discount runs
+  hazard_discounted: 0.03
+  order: 0.92
+  claim_cost: 14.0            # per box: credits for "missing ingredients" claims
+  ring_size: [2, 4]
+legit_shared_address: 0.12    # legitimate accounts sharing an address with one other account (households)
+legit_new_household: 0.35   # legitimate new accounts joining an existing household (same address, often device)
+history_promo_share: 0.20     # weeks with a historical promotion, unrelated to type
+abuse_links: {address: 0.6, card: 0.5, device: 0.6}   # chance an abuse account reuses the anchor's address, card, device
+
+# Lapsed customers (cancelled 1-12 weeks ago). Organic return without any offer is small.
+lapsed:
+  types:
+    price_left:  {share: 0.40, react: [0.15, 0.30], then: persuadable}
+    fit_left:    {share: 0.35, react: [0.02, 0.06], then: lost_cause}
+    busy_left:   {share: 0.25, react: [0.06, 0.14], then: temporary}
+  organic_return: 0.03
+  silent_unaware: 0.12        # silent-reactivation voucher: share reactivated without meaning to
+  complaint_cost: 15.0        # refund handling and chargeback fee, on top of refunding the box
+
+# Held-out shocks: kinds of change the engine never saw while it was built.
+shocks:
+  dev: {}
+  heldout:
+    price_rise: {markets: [DE, GB], price_factor: 1.08, persuadable_hazard: 1.6}
+    abuse_wave: {share_of_new: 0.60}

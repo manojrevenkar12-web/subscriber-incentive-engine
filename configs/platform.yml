@@ -1,0 +1,31 @@
+# Engine and evaluation settings. Thresholds live here, not in code.
+model:
+  lgbm: {n_estimators: 200, learning_rate: 0.05, num_leaves: 15, min_child_samples: 40, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8, verbose: -1}
+  cross_fit_folds: 2
+guard:
+  abuse_threshold: 0.5        # above this abuse risk, no discount
+  payment_threshold: 0.4      # above this payment-failure risk, no discount (route to card update instead)
+  min_gain_eur: 1.0           # an offer must beat no offer by this much predicted 26-week margin
+  forbid_silent_reactivation: true
+exploration: 0.05             # share of decisions randomised among allowed actions, propensities logged
+churn_targeting: {top_share: 0.30, action: disc30x2}
+rules:                        # the status quo: skips or a support contact earn a discount; lapsed get the legacy voucher
+  skip_streak: 2
+  active_action: disc30x2
+  lapsed_action: winback_silent
+myopic_weeks: 4
+ope:
+  clip: 20.0
+  bootstrap: 400
+  alpha: 0.10
+gate:
+  incumbent: rules_compliant  # what a candidate must beat in off-policy evaluation before it may ship
+drift:
+  psi_alarm: 0.2
+  score_psi_alarm: 0.1
+messages:
+  defect_rates: {wrong_discount: 0.03, missing_reactivation_notice: 0.04, missing_cancel_path: 0.03, wrong_price: 0.02, free_claim: 0.02}
+  paraphrase_rate: 0.10       # good messages worded differently; the gate must not block them
+ab:
+  share: 0.5
+  holdout: 0.10

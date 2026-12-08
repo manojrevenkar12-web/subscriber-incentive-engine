@@ -1,0 +1,33 @@
+:root {
+  --paper: #f2f1f6;
+  --card: #ffffff;
+  --ink: #1e1b2e;
+  --muted: #5e5972;
+  --rule: #d9d6e4;
+  --gain: #1e7a5a;
+  --gain-soft: #dcefe6;
+  --loss: #c2412d;
+  --loss-soft: #f7e0db;
+  --a-disc15: #2f6fdb;
+  --a-pause: #0e9f8a;
+  --a-optin: #b7771a;
+  --a-disc30: #c2388a;
+  --font: "Instrument Sans Variable", system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.55rem;
+  --step-3: 2.3rem;
+  --step-4: 3.2rem;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+  --s7: 64px;
+  --radius-chip: 999px;
+  --radius-panel: 14px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 280ms;
+}

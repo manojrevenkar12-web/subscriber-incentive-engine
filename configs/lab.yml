@@ -1,0 +1,3 @@
+seeds: {dev: [1, 2, 3, 4], heldout: [101, 102, 103, 104]}
+bootstrap: 1000
+designs: [no_offers, rules, churn_targeting, engine, engine_no_abuse, engine_no_payment, engine_myopic, engine_no_guard]

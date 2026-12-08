@@ -1,0 +1,15 @@
+{
+ "version": "sie-dev1-20bc1b82ad5b",
+ "seed": 1,
+ "features": 32,
+ "trees": 1800,
+ "fixture_rows": 300,
+ "actions_in_fixture": {
+  "none": 145,
+  "disc15x3": 19,
+  "disc30x2": 14,
+  "pause": 75,
+  "winback_optin": 47,
+  "winback_silent": 0
+ }
+}
